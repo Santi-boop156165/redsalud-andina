@@ -1,0 +1,25 @@
+# Java y Maven
+**/target/
+**/build/
+*.class
+*.jar
+
+# IDE y sistema operativo
+**/.idea/
+**/.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Ejecucion local
+*.log
+.env
+.env.*
+!.env.example
+
+# Credenciales y material criptografico local
+*.pem
+*.key
+*.p12
+*.jks
+
