@@ -13,10 +13,6 @@ jobs:
   build-and-verify:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    defaults:
-      run:
-        working-directory: caso de uso/redsalud-andina-backend
-
     steps:
       - name: Obtener codigo
         uses: actions/checkout@v6
@@ -27,7 +23,7 @@ jobs:
           distribution: temurin
           java-version: "21"
           cache: maven
-          cache-dependency-path: caso de uso/redsalud-andina-backend/**/pom.xml
+          cache-dependency-path: "**/pom.xml"
 
       - name: Compilar, probar y verificar arquitectura
         run: mvn --batch-mode --no-transfer-progress verify
@@ -66,7 +62,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: jacoco-report
-          path: caso de uso/redsalud-andina-backend/identidad/target/site/jacoco-aggregate/
+          path: identidad/target/site/jacoco-aggregate/
           if-no-files-found: warn
           retention-days: 14
 
